@@ -191,6 +191,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* Las tarjetas de planes se inclinan en 3D al hacer scroll (móvil / tablet).
+     Así se nota que son interactivas aunque la persona no arrastre el dedo. */
+  if (!fine && !reduce) {
+    const planCards = $$('.pricing-card');
+    if (planCards.length) {
+      let lastY = window.scrollY;
+      let vel = 0;
+      let running = false;
+      const cur = planCards.map(() => ({ x: 0, y: 0 }));
+      const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+
+      const frame = () => {
+        vel *= 0.92;
+        if (Math.abs(vel) < 0.25) vel = 0;
+        let busy = vel !== 0;
+
+        planCards.forEach((card, i) => {
+          const r = card.getBoundingClientRect();
+          const onScreen = r.bottom > 0 && r.top < window.innerHeight;
+          const free = onScreen && !card.classList.contains('touching') && !card.classList.contains('reveal');
+          const dir = i % 2 === 0 ? 1 : -1; // cada tarjeta se inclina hacia un lado distinto
+          // raíz cuadrada: un scroll lento ya se nota y uno rápido no se pasa de largo
+          const mag = Math.sqrt(Math.abs(vel)) * Math.sign(vel);
+          const tx = free ? -clamp(mag * 4.2, 26) : 0;
+          const ty = free ? dir * clamp(mag * 2.8, 17) : 0;
+
+          cur[i].x += (tx - cur[i].x) * 0.2;
+          cur[i].y += (ty - cur[i].y) * 0.2;
+
+          if (Math.abs(cur[i].x) > 0.05 || Math.abs(cur[i].y) > 0.05) {
+            busy = true;
+            card.style.transition = 'none';
+            card.style.transform = `perspective(650px) rotateX(${cur[i].x}deg) rotateY(${cur[i].y}deg) scale(1.02)`;
+          } else if (card.style.transition === 'none') {
+            card.style.transition = '';
+            card.style.transform = '';
+            cur[i].x = cur[i].y = 0;
+          }
+        });
+
+        if (busy) requestAnimationFrame(frame);
+        else running = false;
+      };
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        vel = clamp(vel * 0.4 + (y - lastY) * 0.6, 60);
+        lastY = y;
+        if (!running) { running = true; requestAnimationFrame(frame); }
+      }, { passive: true });
+    }
+  }
+
   /* Glow que sigue al mouse, tilt 3D, spotlight y botones magnéticos (solo escritorio) */
   if (fine && !reduce) {
     const glow = $('.cursor-glow');
