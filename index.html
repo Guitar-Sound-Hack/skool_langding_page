@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guitar Sound Hack | Aprende Música con Método</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="Guitar Sound Hack">
+        <img src="./assets/logo1.png" alt="Guitar Sound Hack" class="brand-logo">
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#aprenderas">Qué aprenderás</a>
+        <a href="#planes">Planes</a>
+        <a href="#instructor">Instructor</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#planes" class="btn btn-primary btn-sm magnetic">Comenzar</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg-layer"></div>
+      <div class="hero-scrim"></div>
+      <canvas class="stars" aria-hidden="true"></canvas>
+
+      <div class="container hero-content-wrap">
+        <div class="hero-content">
+          <span class="pill-badge hero-anim" style="--i:0">MÉTODO • PRÁCTICA • SONIDO REAL</span>
+          <h1 class="hero-anim" style="--i:1">
+            Domina tu <span class="text-gradient">instrumento</span> y crea tu propio <span class="text-gradient">sonido.</span>
+          </h1>
+          <p class="hero-lead hero-anim" style="--i:2">
+            Aprende guitarra acústica, guitarra eléctrica, teoría aplicada y worship con un sistema claro, paso a paso y sin perderte en tutoriales sueltos.
+          </p>
+          <div class="hero-cta hero-anim" style="--i:3">
+            <a href="#planes" class="btn btn-primary magnetic">
+              <span>Explorar planes</span>
+              <span class="arrow">→</span>
+            </a>
+            <a href="#aprenderas" class="btn btn-glass magnetic">
+              <span class="play-dot">▶</span>
+              <span>Ver programa</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="metrics-bar glass-bubble spot reveal">
+          <div class="metric-item">
+            <span class="metric-value"><span data-count="150">150</span>+</span>
+            <span class="metric-label">Estudiantes activos</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-value"><span data-count="300">300</span>+</span>
+            <span class="metric-label">Lecciones y canciones</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-value"><span data-count="20">20</span>+</span>
+            <span class="metric-label">Años de experiencia</span>
+          </div>
+          <div class="metric-divider"></div>
+          <div class="metric-item">
+            <span class="metric-value"><span data-count="100">100</span>%</span>
+            <span class="metric-label">Enfoque práctico</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="aprenderas" class="section" data-section>
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">¿QUÉ APRENDERÁS?</span>
+            <h2>Tu ruta <span class="text-gradient">musical completa</span></h2>
+          </div>
+          <p class="section-desc">
+            Cuatro pilares diseñados para que entiendas lo que tocas, mejores tu técnica y tengas criterio propio al hacer música.
+          </p>
+        </div>
+
+        <div class="cards-grid four-cols">
+          <article class="glass-bubble feature-card tilt reveal" style="--d:0.00s">
+            <div class="bubble-media">
+              <span class="bubble-badge">ACÚSTICA</span>
+              <span class="bubble-emoji" aria-hidden="true">🎸</span>
+            </div>
+            <h3>Guitarra Acústica</h3>
+            <p>Rasgueo con groove, fingerpicking, acordes abiertos y dinámicas limpias para acompañar y liderar.</p>
+            <a href="#planes" class="card-link">Ver ruta →</a>
+          </article>
+
+          <article class="glass-bubble feature-card tilt reveal" style="--d:0.08s">
+            <div class="bubble-media">
+              <span class="bubble-badge">ELÉCTRICA</span>
+              <span class="bubble-emoji" aria-hidden="true">⚡</span>
+            </div>
+            <h3>Guitarra Eléctrica</h3>
+            <p>Texturas, ambient swells, ritmos limpios y drives, fraseo melódico y control de dinámica.</p>
+            <a href="#planes" class="card-link">Ver ruta →</a>
+          </article>
+
+          <article class="glass-bubble feature-card tilt reveal" style="--d:0.16s">
+            <div class="bubble-media">
+              <span class="bubble-badge">ARMONÍA</span>
+              <span class="bubble-emoji" aria-hidden="true">🎼</span>
+            </div>
+            <h3>Teoría Musical</h3>
+            <p>Intervalos, armonía funcional, escalas, modos y sistema CAGED aplicados directo al mástil.</p>
+            <a href="#planes" class="card-link">Ver ruta →</a>
+          </article>
+
+          <article class="glass-bubble feature-card tilt reveal" style="--d:0.24s">
+            <div class="bubble-media">
+              <span class="bubble-badge">WORSHIP</span>
+              <span class="bubble-emoji" aria-hidden="true">🎛️</span>
+            </div>
+            <h3>Worship & Tono</h3>
+            <p>Construcción de atmósferas, uso de efectos y reverbs, transiciones y ensamble en equipo.</p>
+            <a href="#planes" class="card-link">Ver ruta →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="planes" class="section" data-section>
+      <div class="container">
+        <div class="section-header centered reveal">
+          <span class="section-kicker">PLANES DE ESTUDIO</span>
+          <h2>Elige cómo <span class="text-gradient">quieres avanzar</span></h2>
+          <p class="section-desc">
+            Aprende a tu propio ritmo dentro de la comunidad o acelera tu progreso con sesiones personalizadas 1 a 1.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="glass-bubble pricing-card featured tilt reveal" data-tilt="strong" style="--d:0s">
+            <div class="badge-popular">MÁS ELEGIDO</div>
+            <h3>Membresía Guitar Sound Hack</h3>
+            <p class="plan-subtitle">Acceso completo a cursos, comunidad y clases grupales semanales.</p>
+            <div class="price">
+              <span class="currency amount amount--green">$</span><span class="amount amount--green">19</span><span class="period">USD / mes</span>
+            </div>
+            <ul class="plan-features">
+              <li>Acceso a todas las rutas (Acústica, Eléctrica, Teoría y Worship)</li>
+              <li>Sesiones en vivo semanales y Q&A</li>
+              <li>Comunidad privada y soporte continuo</li>
+              <li>Material descargable: PDFs, charts, presets y backing tracks</li>
+              <li>Cancela cuando quieras sin compromisos</li>
+            </ul>
+            <a href="#contacto" class="btn btn-primary btn-full magnetic">Unirme a la membresía →</a>
+          </article>
+
+          <article data-tilt="strong" class="glass-bubble pricing-card tilt reveal" style="--d:.12s">
+            <h3>Mentoría 1:1 Personalizada</h3>
+            <p class="plan-subtitle">Sesiones individuales enfocadas 100% en tus objetivos y repertorio.</p>
+            <div class="price">
+              <span class="currency amount amount--orange">$</span><span class="amount amount--orange">65</span><span class="period">USD / sesión</span>
+            </div>
+            <ul class="plan-features">
+              <li>Clase privada en vivo de 60 minutos</li>
+              <li>Diagnóstico técnico y plan de práctica a medida</li>
+              <li>Grabación en video de cada sesión</li>
+              <li>Revisión de tu tono, pedalera, equipo y grabaciones</li>
+              <li>Horarios flexibles según tu disponibilidad</li>
+            </ul>
+            <a href="#contacto" class="btn btn-glass btn-full magnetic">Reservar sesión 1:1 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="instructor" class="section" data-section>
+      <div class="container">
+        <div class="instructor-box glass-bubble spot reveal">
+          <div class="instructor-media">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80" alt="Instructor en estudio de grabación">
+          </div>
+          <div class="instructor-info">
+            <span class="section-kicker">TU INSTRUCTOR</span>
+            <h2>Más de dos décadas <span class="text-gradient">conectando técnica y sonido</span></h2>
+            <p>
+              Durante años vi a muchos guitarristas y músicos frustrarse acumulando ejercicios mecánicos sin saber cómo convertirlos en música real. En <strong>Guitar Sound Hack</strong> reuní todo lo que funciona en el escenario y en el estudio en un sistema directo y aplicable desde el primer día.
+            </p>
+            <p>
+              Aquí no memorizas formas vacías: entiendes el porqué de cada acorde, cómo esculpir un tono con intención y cómo tocar con seguridad en cualquier contexto.
+            </p>
+            <div class="instructor-tags">
+              <span>Guitarra Eléctrica & Acústica</span>
+              <span>Teoría Aplicada</span>
+              <span>Worship & Diseño de Tono</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preguntas" class="section" data-section>
+      <div class="container narrow">
+        <div class="section-header centered reveal">
+          <span class="section-kicker">PREGUNTAS FRECUENTES</span>
+          <h2>Tus dudas, <span class="text-gradient">respondidas sin rodeos</span></h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item glass-bubble spot reveal" style="--d:0.00s">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Cuánto tiempo tengo acceso al contenido después de inscribirme?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Mientras tu membresía esté activa tienes acceso ilimitado 24/7 a todos los cursos, grabaciones de clases en vivo y recursos descargables.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-bubble spot reveal" style="--d:0.06s">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Necesito experiencia previa para empezar?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No. Contamos con módulos desde nivel cero para construir una base sólida, así como rutas intermedias y avanzadas si ya tocas y quieres romper el estancamiento.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-bubble spot reveal" style="--d:0.12s">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Necesito comprar software o equipo costoso?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Para nada. Puedes empezar con la guitarra que ya tienes y aprovechar al máximo tu equipo actual antes de invertir en cosas nuevas.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-bubble spot reveal" style="--d:0.18s">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Tendré ayuda si me atasco o necesito feedback?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Sí. Puedes compartir tus videos de práctica en la comunidad privada para recibir correcciones y participar en las sesiones semanales en vivo.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-bubble spot reveal" style="--d:0.24s">
+            <button class="faq-question" aria-expanded="false">
+              <span>¿Puedo avanzar si trabajo o estudio a tiempo completo?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Totalmente. Las lecciones están divididas en bloques cortos y prácticos pensados para que avances con 20 a 30 minutos diarios a tu propio ritmo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section" data-section>
+      <div class="container">
+        <div class="contact-banner glass-bubble spot reveal">
+          <div class="contact-copy">
+            <span class="section-kicker">DA EL SIGUIENTE PASO</span>
+            <h2>¿Listo para <span class="text-gradient">transformar tu sonido?</span></h2>
+            <p>Escríbenos directamente o envíanos tus datos y te ayudamos a elegir el plan ideal para tu nivel actual.</p>
+            <div class="contact-direct">
+              <a href="https://wa.me/50686215791" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                <span>Contáctanos por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="ac641652-7cdc-41c0-9b51-59280d2e8773">
+            <input type="hidden" name="subject" value="Nuevo contacto desde Guitar Sound Hack">
+            <input type="hidden" name="from_name" value="Guitar Sound Hack Web">
+            
+            <div class="form-group">
+              <label for="name">Nombre</label>
+              <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="interest">¿Qué te interesa aprender?</label>
+              <select id="interest" name="interest">
+                <option value="Membresía completa">Membresía completa</option>
+                <option value="Clases 1:1 personalizadas">Clases 1:1 personalizadas</option>
+                <option value="Curso Worship y diseño de tono">Curso Worship y diseño de tono</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Déjanos tu mensaje <span class="optional">(opcional)</span></label>
+              <textarea id="message" name="message" rows="4" maxlength="1200" placeholder="Cuéntanos tu nivel actual, tus metas o cualquier duda que tengas…"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full magnetic" id="submitBtn">Enviar mensaje →</button>
+            <p class="form-status" id="formStatus"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="./assets/logo1.png" alt="Guitar Sound Hack" class="brand-logo">
+      </div>
+      <p>© 2026 Guitar Sound Hack. Todos los derechos reservados.</p>
+      <div class="footer-links">
+        <a href="#planes">Planes</a>
+        <a href="#instructor">Instructor</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
