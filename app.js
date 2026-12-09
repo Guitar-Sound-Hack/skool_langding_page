@@ -158,6 +158,39 @@ document.addEventListener('DOMContentLoaded', () => {
     hero.addEventListener('pointerleave', () => { heroBg.style.transform = ''; });
   }
 
+  /* Tilt 3D al tocar y arrastrar (móvil / tablet) */
+  if (!fine && !reduce) {
+    $$('.tilt').forEach(el => {
+      const k = el.dataset.tilt === 'strong' ? 3 : 1;
+
+      const apply = e => {
+        const r = el.getBoundingClientRect();
+        const px = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+        const py = Math.min(Math.max((e.clientY - r.top) / r.height, 0), 1);
+        el.style.setProperty('--mx', px * 100 + '%');
+        el.style.setProperty('--my', py * 100 + '%');
+        el.style.transform = k > 1
+          ? `perspective(650px) rotateX(${(0.5 - py) * 7 * k}deg) rotateY(${(px - 0.5) * 9 * k}deg) translateY(-8px) scale(1.035)`
+          : `perspective(900px) rotateX(${(0.5 - py) * 7 * 1.6}deg) rotateY(${(px - 0.5) * 9 * 1.6}deg) translateY(-4px)`;
+      };
+
+      const end = () => {
+        el.classList.remove('touching');
+        el.style.transform = '';
+      };
+
+      el.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse') return;
+        el.classList.add('touching');
+        apply(e);
+      });
+      el.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' && el.classList.contains('touching')) apply(e);
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => el.addEventListener(type, end));
+    });
+  }
+
   /* Glow que sigue al mouse, tilt 3D, spotlight y botones magnéticos (solo escritorio) */
   if (fine && !reduce) {
     const glow = $('.cursor-glow');
