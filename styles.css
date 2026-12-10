@@ -1662,3 +1662,10 @@ html {
 .tilt.touching {
   transition: transform 0.12s ease-out, border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
 }
+
+/* ---------- Foto del instructor: encuadre centrado en la persona y la guitarra ---------- */
+.instructor-media img {
+  height: auto;
+  aspect-ratio: 640 / 740;
+  object-position: 50% 50%;
+}
